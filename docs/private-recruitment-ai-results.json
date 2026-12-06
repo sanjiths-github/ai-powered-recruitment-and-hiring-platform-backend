@@ -1,0 +1,102 @@
+{
+  "timestamp": "2026-11-28T06:02:06.833Z",
+  "fixture": "Fictional, read-only source; no business or billing records changed.",
+  "results": [
+    {
+      "kind": "CONVERSATION_SUMMARY",
+      "status": "PASSED",
+      "durationMs": 9611,
+      "output": {
+        "text": "I have built Node.js APIs with PostgreSQL. Please share the technical interview topics.\n\nThe technical conversation will cover API validation, SQL transactions and automated tests. We have not arranged an interview date yet.",
+        "evidenceMessageIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222"
+        ],
+        "reviewRequired": true,
+        "warning": "Extractive recap of up to 20 visible messages. Review the full conversation for context.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 9611,
+          "family": "analysis"
+        }
+      }
+    },
+    {
+      "kind": "CONVERSATION_REPLY",
+      "status": "PASSED",
+      "durationMs": 1121,
+      "output": {
+        "text": "We appreciate your interest in the Node.js Developer position. To further prepare for the technical interview, please let us know if you have any questions about the topics we will be covering: API validation, SQL transactions, and automated tests.",
+        "suggestions": [
+          "Review the technical interview topics to ensure you are well-prepared.",
+          "Feel free to ask us any questions or concerns you may have about the interview process."
+        ],
+        "reviewRequired": true,
+        "warning": "Draft only. Verify facts before sending.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 1121,
+          "family": "drafting"
+        }
+      }
+    },
+    {
+      "kind": "CONVERSATION_FOLLOW_UP",
+      "status": "PASSED",
+      "durationMs": 1112,
+      "output": {
+        "text": "Thank you for your interest in the Fictional Node.js Developer position. We appreciate your enthusiasm for the role and the opportunity to discuss the technical interview topics. If you have any questions about preparing for the technical conversation, please don't hesitate to reach out.",
+        "suggestions": [
+          "Please let us know if you have any questions about preparing for the technical interview.",
+          "We will be in touch soon to confirm the technical conversation details."
+        ],
+        "reviewRequired": true,
+        "warning": "Draft only. Verify facts before sending.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 1112,
+          "family": "drafting"
+        }
+      }
+    },
+    {
+      "kind": "MESSAGE_REWRITE",
+      "status": "PASSED",
+      "durationMs": 1378,
+      "output": {
+        "text": "We have discussed the technical interview topics and would like to confirm your understanding. If you have any questions about preparing for the technical conversation, please let us know.",
+        "suggestions": [
+          "Consider adding a question about the company culture or values to the draft to give the candidate a better understanding of the organization.",
+          "The current draft is brief and to the point. You may want to consider adding a sentence or two to provide more context about the interview process.",
+          "The recruiter's response is clear and concise. However, you may want to proofread the text for any grammatical errors or typos before sending it to the candidate."
+        ],
+        "reviewRequired": true,
+        "warning": "Draft only. Verify facts before sending.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 1378,
+          "family": "drafting"
+        }
+      }
+    },
+    {
+      "kind": "RECRUITER_ACTIVITY_SUMMARY",
+      "status": "PASSED",
+      "durationMs": 352,
+      "output": {
+        "text": "2 assigned jobs; 1 created jobs; 1 upcoming interviews.\nSUBMITTED: 3\nSuggested activities: Review assigned vacancies; Review submitted applications; Prepare upcoming interviews",
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 352,
+          "family": "analysis"
+        }
+      }
+    }
+  ]
+}

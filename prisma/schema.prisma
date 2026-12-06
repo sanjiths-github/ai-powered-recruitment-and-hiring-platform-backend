@@ -1,0 +1,952 @@
+// 1. PostgreSQL connection and generated type-safe client.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CANDIDATE
+  RECRUITER
+  ADMIN
+}
+
+enum MembershipRole {
+  OWNER
+  HIRING_MANAGER
+  RECRUITER
+  VIEWER
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  SUSPENDED
+}
+
+enum JobStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  PAUSED
+  CLOSED
+  EXPIRED
+  REJECTED
+  ARCHIVED
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  VIEWED
+  UNDER_REVIEW
+  SHORTLISTED
+  INTERVIEW_SCHEDULED
+  OFFERED
+  HIRED
+  REJECTED
+  WITHDRAWN
+}
+
+enum SkillRequirement {
+  REQUIRED
+  PREFERRED
+}
+
+enum TaskStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+// 2. Accounts: tokens are hashes; active sessions are checked on every request.
+model User {
+  id                       String                    @id @default(uuid()) @db.Uuid
+  email                    String                    @unique
+  passwordHash             String
+  role                     Role
+  name                     String
+  emailVerifiedAt          DateTime?
+  suspendedAt              DateTime?
+  deletedAt                DateTime?
+  createdAt                DateTime                  @default(now())
+  updatedAt                DateTime                  @updatedAt
+  sessions                 Session[]
+  tokens                   AccountToken[]
+  candidate                CandidateProfile?
+  recruiter                RecruiterProfile?
+  memberships              CompanyMembership[]
+  resumes                  Resume[]
+  applications             Application[]
+  messages                 Message[]
+  receipts                 MessageReceipt[]
+  notifications            Notification[]
+  aiTasks                  AiTask[]
+  savedJobs                SavedJob[]
+  coverLetters             CoverLetter[]
+  invitations              Invitation[]
+  subscriptions            Subscription[]
+  usage                    UsageCounter[]
+  savedSearches            SavedSearch[]
+  follows                  CompanyFollower[]
+  reports                  Report[]
+  postedJobs               Job[]                     @relation("JobRecruiter")
+  sentInvitations          Invitation[]              @relation("InvitingRecruiter")
+  conversationParticipants ConversationParticipant[]
+}
+
+model Session {
+  id             String                 @id @default(uuid()) @db.Uuid
+  userId         String                 @db.Uuid
+  user           User                   @relation(fields: [userId], references: [id])
+  refreshHash    String                 @unique
+  csrfHash       String
+  expiresAt      DateTime
+  revokedAt      DateTime?
+  createdAt      DateTime               @default(now())
+  consumedTokens ConsumedRefreshToken[]
+
+  @@index([userId, revokedAt])
+}
+
+model ConsumedRefreshToken {
+  hash      String  @id
+  sessionId String  @db.Uuid
+  session   Session @relation(fields: [sessionId], references: [id])
+}
+
+model AccountToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id])
+  tokenHash String   @unique
+  purpose   String
+  expiresAt DateTime
+}
+
+// 3. Confirmed professional profiles share the central skill taxonomy.
+model CandidateProfile {
+  userId                 String                  @id @db.Uuid
+  user                   User                    @relation(fields: [userId], references: [id])
+  headline               String                  @default("")
+  summary                String                  @default("")
+  experienceYears        Float?
+  country                String?
+  city                   String?
+  timezone               String?
+  visibility             String                  @default("PRIVATE")
+  openToWork             Boolean                 @default(false)
+  workModes              String[]                @default([])
+  employmentTypes        String[]                @default([])
+  authorizedCountries    String[]                @default([])
+  salaryMin              Float?
+  currency               String?
+  salaryPeriod           String?
+  history                Json                    @default("[]")
+  education              Json                    @default("[]")
+  projects               Json                    @default("[]")
+  skills                 CandidateSkill[]
+  matches                Match[]
+  updatedAt              DateTime                @updatedAt
+  availability           String                  @default("NOT_SPECIFIED")
+  invitationsEnabled     Boolean                 @default(true)
+  invitationEmailEnabled Boolean                 @default(false)
+  salaryVisible          Boolean                 @default(false)
+  blockedCompanies       CandidateCompanyBlock[]
+
+  @@index([visibility, openToWork])
+}
+
+model RecruiterProfile {
+  userId          String   @id @db.Uuid
+  user            User     @relation(fields: [userId], references: [id])
+  designation     String   @default("")
+  biography       String   @default("")
+  phone           String   @default("")
+  experienceYears Float    @default(0)
+  specialization  String[] @default([])
+  approved        Boolean  @default(false)
+  details         Json     @default("{}")
+  updatedAt       DateTime @updatedAt
+}
+
+// 4. Company authorization is explicit; email domains never grant membership.
+model Company {
+  id              String                  @id @default(uuid()) @db.Uuid
+  name            String
+  slug            String                  @unique
+  domain          String                  @unique
+  website         String
+  industry        String
+  description     String
+  country         String
+  details         Json                    @default("{}")
+  verification    VerificationStatus      @default(PENDING)
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+  memberships     CompanyMembership[]
+  verifications   CompanyVerification[]
+  jobs            Job[]
+  subscriptions   Subscription[]
+  teamInvitations CompanyInvitation[]
+  followers       CompanyFollower[]
+  usageCounters   CompanyUsageCounter[]
+  documents       CompanyDocument[]
+  candidateBlocks CandidateCompanyBlock[]
+}
+
+model CompanyMembership {
+  id           String         @id @default(uuid()) @db.Uuid
+  userId       String         @db.Uuid
+  companyId    String         @db.Uuid
+  user         User           @relation(fields: [userId], references: [id])
+  company      Company        @relation(fields: [companyId], references: [id])
+  role         MembershipRole
+  active       Boolean        @default(true)
+  removedAt    DateTime?
+  professional Json           @default("{}")
+  createdAt    DateTime       @default(now())
+
+  @@unique([userId, companyId])
+}
+
+model CompanyVerification {
+  id         String             @id @default(uuid()) @db.Uuid
+  companyId  String             @db.Uuid
+  company    Company            @relation(fields: [companyId], references: [id])
+  reviewerId String?            @db.Uuid
+  status     VerificationStatus @default(PENDING)
+  reason     String?
+  createdAt  DateTime           @default(now())
+}
+
+model Category {
+  id       String     @id @default(uuid()) @db.Uuid
+  name     String
+  slug     String     @unique
+  parentId String?    @db.Uuid
+  parent   Category?  @relation("Subcategories", fields: [parentId], references: [id])
+  children Category[] @relation("Subcategories")
+  active   Boolean    @default(true)
+  jobs     Job[]
+}
+
+model Skill {
+  id             String           @id @default(uuid()) @db.Uuid
+  name           String
+  normalizedName String           @unique
+  slug           String           @unique
+  category       String           @default("TECHNOLOGY")
+  active         Boolean          @default(true)
+  approved       Boolean          @default(true)
+  createdAt      DateTime         @default(now())
+  aliases        SkillAlias[]
+  jobs           JobSkill[]
+  candidates     CandidateSkill[]
+}
+
+model SkillAlias {
+  normalizedName String @id
+  skillId        String @db.Uuid
+  skill          Skill  @relation(fields: [skillId], references: [id])
+}
+
+model CandidateSkill {
+  candidateId String           @db.Uuid
+  skillId     String           @db.Uuid
+  candidate   CandidateProfile @relation(fields: [candidateId], references: [userId])
+  skill       Skill            @relation(fields: [skillId], references: [id])
+  proficiency String?
+  years       Float?
+
+  @@id([candidateId, skillId])
+  @@index([skillId])
+}
+
+// 5. Jobs and applications: snapshots preserve the submitted requirements.
+model Job {
+  id                    String             @id @default(uuid()) @db.Uuid
+  companyId             String             @db.Uuid
+  company               Company            @relation(fields: [companyId], references: [id])
+  createdById           String?            @db.Uuid
+  publishedById         String?            @db.Uuid
+  lastUpdatedById       String?            @db.Uuid
+  assignmentHistory     JobAssignment[]
+  recruiterId           String             @db.Uuid
+  recruiter             User               @relation("JobRecruiter", fields: [recruiterId], references: [id])
+  categoryId            String             @db.Uuid
+  category              Category           @relation(fields: [categoryId], references: [id])
+  title                 String
+  slug                  String             @unique
+  summary               String             @default("")
+  description           String
+  status                JobStatus          @default(DRAFT)
+  employmentType        String             @default("FULL_TIME")
+  workMode              String             @default("REMOTE")
+  minimumExperience     Float              @default(0)
+  worldwide             Boolean            @default(true)
+  eligibleCountries     String[]           @default([])
+  authorizationRequired Boolean            @default(false)
+  salaryMin             Float?
+  salaryMax             Float?
+  currency              String?
+  salaryPeriod          String?
+  salaryVisible         Boolean            @default(false)
+  resumeRequired        Boolean            @default(true)
+  coverLetterRequired   Boolean            @default(false)
+  deadline              DateTime
+  details               Json               @default("{}")
+  screeningQuestions    Json               @default("[]")
+  publishedAt           DateTime?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  skills                JobSkill[]
+  applications          Application[]
+  invitations           Invitation[]
+  savedBy               SavedJob[]
+  matches               Match[]
+  statusHistory         JobStatusHistory[]
+  matchingTask          JobMatchingTask?
+
+  @@index([status, deadline, publishedAt])
+  @@index([companyId, status])
+  @@index([companyId, recruiterId, status])
+}
+
+model JobStatusHistory {
+  id         String     @id @default(uuid()) @db.Uuid
+  jobId      String     @db.Uuid
+  job        Job        @relation(fields: [jobId], references: [id])
+  actorId    String     @db.Uuid
+  fromStatus JobStatus?
+  toStatus   JobStatus
+  createdAt  DateTime   @default(now())
+
+  @@index([jobId, createdAt])
+}
+
+model JobMatchingTask {
+  jobId       String     @id @db.Uuid
+  job         Job        @relation(fields: [jobId], references: [id])
+  requestedBy String     @db.Uuid
+  status      TaskStatus @default(PENDING)
+  revision    Int        @default(1)
+  lockToken   String?
+  lockedUntil DateTime?
+  completedAt DateTime?
+  error       String?
+  poolLimit   Int        @default(500)
+  updatedAt   DateTime   @updatedAt
+}
+
+model JobSkill {
+  jobId       String           @db.Uuid
+  skillId     String           @db.Uuid
+  requirement SkillRequirement
+  job         Job              @relation(fields: [jobId], references: [id])
+  skill       Skill            @relation(fields: [skillId], references: [id])
+
+  @@id([jobId, skillId])
+  @@index([skillId, requirement])
+}
+
+model Resume {
+  id           String        @id @default(uuid()) @db.Uuid
+  userId       String        @db.Uuid
+  user         User          @relation(fields: [userId], references: [id])
+  name         String
+  storageKey   String        @unique
+  sha256       String
+  size         Int
+  text         String
+  createdAt    DateTime      @default(now())
+  applications Application[]
+}
+
+model Application {
+  id                   String               @id @default(uuid()) @db.Uuid
+  assignedRecruiterId  String?              @db.Uuid
+  candidateId          String               @db.Uuid
+  candidate            User                 @relation(fields: [candidateId], references: [id])
+  jobId                String               @db.Uuid
+  job                  Job                  @relation(fields: [jobId], references: [id])
+  resumeId             String?              @db.Uuid
+  resume               Resume?              @relation(fields: [resumeId], references: [id])
+  coverLetter          String               @default("")
+  answers              Json                 @default("[]")
+  jobSnapshot          Json
+  professionalSnapshot Json?
+  relevanceScore       Float?
+  analysis             Json?
+  analysisJobUpdatedAt DateTime?
+  analysisCalculatedAt DateTime?
+  consentAt            DateTime
+  status               ApplicationStatus    @default(SUBMITTED)
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+  history              ApplicationHistory[]
+  notes                RecruiterNote[]
+  conversation         Conversation?
+  interviews           Interview[]
+  invitationId         String?              @unique @db.Uuid
+  invitation           Invitation?          @relation(fields: [invitationId], references: [id])
+
+  @@unique([candidateId, jobId])
+  @@index([jobId, status])
+  @@index([createdAt, id])
+  @@index([relevanceScore, id])
+  @@index([assignedRecruiterId, status])
+}
+
+model ApplicationHistory {
+  id            String            @id @default(uuid()) @db.Uuid
+  applicationId String            @db.Uuid
+  application   Application       @relation(fields: [applicationId], references: [id])
+  status        ApplicationStatus
+  actorId       String            @db.Uuid
+  createdAt     DateTime          @default(now())
+}
+
+model RecruiterNote {
+  id            String      @id @default(uuid()) @db.Uuid
+  applicationId String      @db.Uuid
+  application   Application @relation(fields: [applicationId], references: [id])
+  authorId      String      @db.Uuid
+  text          String
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model SavedJob {
+  userId String @db.Uuid
+  jobId  String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id])
+  job    Job    @relation(fields: [jobId], references: [id])
+
+  @@id([userId, jobId])
+}
+
+model Match {
+  id                String           @id @default(uuid()) @db.Uuid
+  candidateId       String           @db.Uuid
+  candidate         CandidateProfile @relation(fields: [candidateId], references: [userId])
+  jobId             String           @db.Uuid
+  job               Job              @relation(fields: [jobId], references: [id])
+  score             Float?
+  breakdown         Json
+  version           String
+  createdAt         DateTime?
+  updatedAt         DateTime         @updatedAt
+  candidateRevision DateTime?
+  jobRevision       DateTime?
+  history           Json             @default("[]")
+
+  @@unique([candidateId, jobId])
+  @@index([jobId, score, id])
+}
+
+model Invitation {
+  id          String       @id @default(uuid()) @db.Uuid
+  candidateId String       @db.Uuid
+  candidate   User         @relation(fields: [candidateId], references: [id])
+  jobId       String       @db.Uuid
+  job         Job          @relation(fields: [jobId], references: [id])
+  recruiterId String       @db.Uuid
+  recruiter   User         @relation("InvitingRecruiter", fields: [recruiterId], references: [id])
+  message     String       @default("")
+  status      String       @default("PENDING")
+  expiresAt   DateTime
+  createdAt   DateTime     @default(now())
+  lastSentAt  DateTime     @default(now())
+  sentCount   Int          @default(1)
+  emailStatus String       @default("NOT_REQUESTED")
+  application Application?
+
+  @@unique([candidateId, jobId])
+  @@index([jobId, status, createdAt])
+}
+
+model CandidateCompanyBlock {
+  candidateId String           @db.Uuid
+  companyId   String           @db.Uuid
+  candidate   CandidateProfile @relation(fields: [candidateId], references: [userId])
+  company     Company          @relation(fields: [companyId], references: [id])
+  createdAt   DateTime         @default(now())
+
+  @@id([candidateId, companyId])
+}
+
+model CoverLetter {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id])
+  jobId     String   @db.Uuid
+  text      String
+  createdAt DateTime @default(now())
+}
+
+// 6. Durable messaging: sender idempotency keys and client-confirmed receipts.
+model Conversation {
+  id                  String                    @id @default(uuid()) @db.Uuid
+  applicationId       String                    @unique @db.Uuid
+  application         Application               @relation(fields: [applicationId], references: [id])
+  companyId           String?                   @db.Uuid
+  jobId               String?                   @db.Uuid
+  candidateId         String?                   @db.Uuid
+  assignedRecruiterId String?                   @db.Uuid
+  epoch               Int                       @default(0)
+  participants        ConversationParticipant[]
+  attachments         MessageAttachment[]
+  handovers           ConversationHandover[]
+  blocked             Boolean                   @default(false)
+  messages            Message[]
+  createdAt           DateTime                  @default(now())
+
+  @@index([assignedRecruiterId, companyId])
+}
+
+model Message {
+  id             String              @id @default(uuid()) @db.Uuid
+  replyToId      String?             @db.Uuid
+  conversationId String              @db.Uuid
+  conversation   Conversation        @relation(fields: [conversationId], references: [id])
+  senderId       String              @db.Uuid
+  sender         User                @relation(fields: [senderId], references: [id])
+  clientId       String              @db.Uuid
+  text           String
+  epoch          Int                 @default(0)
+  attachments    MessageAttachment[]
+  createdAt      DateTime            @default(now())
+  receipts       MessageReceipt[]
+
+  @@unique([senderId, clientId])
+  @@index([conversationId, createdAt, id])
+  @@index([conversationId, epoch, createdAt, id])
+}
+
+model MessageReceipt {
+  messageId   String    @db.Uuid
+  userId      String    @db.Uuid
+  message     Message   @relation(fields: [messageId], references: [id])
+  user        User      @relation(fields: [userId], references: [id])
+  deliveredAt DateTime?
+  readAt      DateTime?
+
+  @@id([messageId, userId])
+}
+
+model Interview {
+  id            String      @id @default(uuid()) @db.Uuid
+  applicationId String      @db.Uuid
+  application   Application @relation(fields: [applicationId], references: [id])
+  title         String
+  type          String
+  round         String      @default("SCREENING")
+  scheduledAt   DateTime
+  timezone      String
+  duration      Int
+  meetingUrl    String?
+  instructions  String?
+  status        String      @default("PROPOSED")
+  companyId String? @db.Uuid
+  scheduledById String? @db.Uuid
+  organizerId String? @db.Uuid
+  provider String @default("OTHER")
+  description String @default("")
+  requiredDocuments String[] @default([])
+  scorecard Json @default("{\"technical\":30,\"problemSolving\":25,\"experience\":20,\"communication\":10,\"practical\":15}")
+  candidateResponse String @default("AWAITING")
+  candidateRespondedAt DateTime?
+  externalResponse String @default("needsAction")
+  revision Int @default(1)
+  creationKey String? @unique @db.Uuid
+  reminderMinutes Int[] @default([1440,60,15])
+  sendCalendarInvites Boolean @default(false)
+  calendarNotificationStatus String @default("NOT_REQUESTED")
+  syncStatus String @default("NOT_CONNECTED")
+  syncError String?
+  connectionId String? @db.Uuid
+  connection GoogleOAuthConnection? @relation(fields:[connectionId],references:[id])
+  calendarId String?
+  googleEventId String? @unique
+  conferenceRequestId String? @unique @db.Uuid
+  googleEventUrl String?
+  eventEtag String?
+  lastSyncedAt DateTime?
+  participants InterviewParticipant[]
+  revisions InterviewScheduleRevision[]
+  history InterviewHistory[]
+  notes InterviewNote[]
+  feedback InterviewFeedback[]
+  preparation InterviewPreparation[]
+  reminders InterviewReminder[]
+  syncTask CalendarSynchronizationTask?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([companyId,scheduledAt,status])
+  @@index([organizerId,scheduledAt])
+}
+
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id])
+  type      String
+  data      Json
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, createdAt])
+}
+
+// 7. PostgreSQL jobs and event outbox survive process restarts.
+model AiTask {
+  id          String     @id @default(uuid()) @db.Uuid
+  userId      String     @db.Uuid
+  user        User       @relation(fields: [userId], references: [id])
+  kind        String
+  status      TaskStatus @default(PENDING)
+  input       Json
+  output      Json?
+  error       String?
+  attempts    Int        @default(0)
+  availableAt DateTime   @default(now())
+  lockedUntil DateTime?
+  lockToken   String?    @db.Uuid
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([status, availableAt])
+  @@index([userId, kind, createdAt])
+}
+
+model OutboxEvent {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @db.Uuid
+  type        String
+  data        Json
+  deliveredAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([deliveredAt, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @db.Uuid
+  action     String
+  resourceId String
+  createdAt  DateTime @default(now())
+}
+
+// 8. Mock subscriptions enforce real limits without external payment services.
+model Plan {
+  id                     String         @id @default(uuid()) @db.Uuid
+  name                   String         @unique
+  jobLimit               Int
+  aiMonthlyLimit         Int
+  invitationMonthlyLimit Int
+  teamLimit              Int            @default(10)
+  subscriptions          Subscription[]
+}
+
+model Subscription {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String?  @db.Uuid
+  user      User?    @relation(fields: [userId], references: [id])
+  companyId String?  @db.Uuid
+  company   Company? @relation(fields: [companyId], references: [id])
+  planId    String   @db.Uuid
+  plan      Plan     @relation(fields: [planId], references: [id])
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model UsageCounter {
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id])
+  metric String
+  period String
+  count  Int    @default(0)
+
+  @@id([userId, metric, period])
+}
+
+// 9. Team invitations are email-bound and single-use; only their token hash is stored.
+model CompanyInvitation {
+  id          String         @id @default(uuid()) @db.Uuid
+  companyId   String         @db.Uuid
+  company     Company        @relation(fields: [companyId], references: [id])
+  email       String
+  role        MembershipRole
+  tokenHash   String         @unique
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  cancelledAt DateTime?
+  message     String         @default("")
+  emailStatus String         @default("PENDING")
+  emailSentAt DateTime?
+  emailError  String?
+  createdAt   DateTime       @default(now())
+
+  @@index([companyId, email])
+}
+
+// Private verification files are separate from public company details and projections.
+model CompanyDocument {
+  id         String   @id @default(uuid()) @db.Uuid
+  companyId  String   @db.Uuid
+  company    Company  @relation(fields: [companyId], references: [id])
+  uploadedBy String   @db.Uuid
+  name       String
+  storageKey String   @unique
+  mime       String
+  size       Int
+  createdAt  DateTime @default(now())
+
+  @@index([companyId])
+}
+
+model CompanyUsageCounter {
+  companyId String  @db.Uuid
+  company   Company @relation(fields: [companyId], references: [id])
+  metric    String
+  period    String
+  count     Int     @default(0)
+
+  @@id([companyId, metric, period])
+}
+
+model SavedSearch {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @db.Uuid
+  user          User     @relation(fields: [userId], references: [id])
+  name          String
+  filters       Json
+  alertsEnabled Boolean  @default(false)
+  lastAlertAt   DateTime @default(now())
+  createdAt     DateTime @default(now())
+
+  @@index([userId])
+}
+
+model CompanyFollower {
+  userId     String   @db.Uuid
+  companyId  String   @db.Uuid
+  user       User     @relation(fields: [userId], references: [id])
+  company    Company  @relation(fields: [companyId], references: [id])
+  followedAt DateTime @default(now())
+
+  @@id([userId, companyId])
+}
+
+model Report {
+  id         String   @id @default(uuid()) @db.Uuid
+  reporterId String   @db.Uuid
+  reporter   User     @relation(fields: [reporterId], references: [id])
+  targetType String
+  targetId   String   @db.Uuid
+  reason     String
+  details    String
+  status     String   @default("OPEN")
+  reviewedBy String?  @db.Uuid
+  resolution String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([reporterId, targetType, targetId])
+}
+
+// 10. Explicit private participants and auditable recruitment responsibility changes.
+model ConversationParticipant {
+  conversationId String       @db.Uuid
+  userId         String       @db.Uuid
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  user           User         @relation(fields: [userId], references: [id])
+  fromEpoch      Int          @default(0)
+  revokedAt      DateTime?
+  createdAt      DateTime     @default(now())
+
+  @@id([conversationId, userId])
+  @@index([userId, revokedAt])
+}
+
+model JobAssignment {
+  id                  String   @id @default(uuid()) @db.Uuid
+  jobId               String   @db.Uuid
+  job                 Job      @relation(fields: [jobId], references: [id])
+  previousRecruiterId String   @db.Uuid
+  recruiterId         String   @db.Uuid
+  actorId             String   @db.Uuid
+  reason              String
+  createdAt           DateTime @default(now())
+
+  @@index([jobId, createdAt])
+}
+
+model ConversationHandover {
+  id                  String       @id @default(uuid()) @db.Uuid
+  conversationId      String       @db.Uuid
+  conversation        Conversation @relation(fields: [conversationId], references: [id])
+  actorId             String       @db.Uuid
+  recruiterId         String       @db.Uuid
+  reason              String
+  candidateNotifiedAt DateTime     @default(now())
+  createdAt           DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+model MessageAttachment {
+  id             String       @id @default(uuid()) @db.Uuid
+  conversationId String       @db.Uuid
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  messageId      String?      @db.Uuid
+  message        Message?     @relation(fields: [messageId], references: [id])
+  uploadedBy     String       @db.Uuid
+  epoch          Int          @default(0)
+  name           String
+  mime           String
+  storageKey     String       @unique
+  size           Int
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, epoch])
+}
+
+
+// 11. Recruiter-owned OAuth credentials, durable scheduling and internal interview evidence.
+model GoogleOAuthConnection {
+ id String @id @default(uuid()) @db.Uuid
+ userId String @db.Uuid
+ companyId String @db.Uuid
+ googleSubject String
+ email String
+ accessTokenEncrypted String?
+ refreshTokenEncrypted String?
+ expiresAt DateTime?
+ scopes String[] @default([])
+ calendarId String @default("primary")
+ calendarName String @default("Primary calendar")
+ delegateManagers Boolean @default(false)
+ shareAvailability Boolean @default(false)
+ status String @default("CONNECTED")
+ lastSyncedAt DateTime?
+ interviews Interview[]
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@unique([userId,companyId])
+}
+model GoogleOAuthState {
+ hash String @id
+ userId String @db.Uuid
+ companyId String @db.Uuid
+ sessionId String @db.Uuid
+ browserHash String
+ verifierEncrypted String
+ expiresAt DateTime
+ usedAt DateTime?
+ createdAt DateTime @default(now())
+}
+model InterviewParticipant {
+ interviewId String @db.Uuid
+ userId String @db.Uuid
+ interview Interview @relation(fields:[interviewId],references:[id])
+ role String @default("INTERVIEWER")
+ status String @default("ASSIGNED")
+ @@id([interviewId,userId])
+ @@index([userId])
+}
+model InterviewScheduleRevision {
+ id String @id @default(uuid()) @db.Uuid
+ interviewId String @db.Uuid
+ interview Interview @relation(fields:[interviewId],references:[id])
+ revision Int
+ actorId String @db.Uuid
+ previousStart DateTime?
+ scheduledAt DateTime
+ duration Int
+ timezone String
+ reason String
+ createdAt DateTime @default(now())
+ @@unique([interviewId,revision])
+}
+model InterviewHistory {
+ id String @id @default(uuid()) @db.Uuid
+ interviewId String @db.Uuid
+ interview Interview @relation(fields:[interviewId],references:[id])
+ actorId String? @db.Uuid
+ action String
+ data Json @default("{}")
+ createdAt DateTime @default(now())
+ @@index([interviewId,createdAt])
+}
+model InterviewNote {
+ id String @id @default(uuid()) @db.Uuid
+ interviewId String @db.Uuid
+ interview Interview @relation(fields:[interviewId],references:[id])
+ authorId String @db.Uuid
+ text String
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model InterviewFeedback {
+ id String @id @default(uuid()) @db.Uuid
+ interviewId String @db.Uuid
+ interview Interview @relation(fields:[interviewId],references:[id])
+ authorId String @db.Uuid
+ ratings Json
+ observations String
+ clarification String @default("")
+ nextStep String @default("FURTHER_REVIEW")
+ score Float?
+ coverage Float
+ submittedAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@unique([interviewId,authorId])
+}
+model InterviewPreparation {
+ id String @id @default(uuid()) @db.Uuid
+ interviewId String @db.Uuid
+ interview Interview @relation(fields:[interviewId],references:[id])
+ userId String @db.Uuid
+ audience String @default("RECRUITER")
+ kind String
+ content Json
+ sourceHash String
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@unique([interviewId,userId,audience,kind])
+}
+model InterviewReminder {
+ id String @id @default(uuid()) @db.Uuid
+ interviewId String @db.Uuid
+ interview Interview @relation(fields:[interviewId],references:[id])
+ revision Int
+ userId String @db.Uuid
+ minutes Int
+ dueAt DateTime
+ status String @default("PENDING")
+ sentAt DateTime?
+ @@unique([interviewId,revision,userId,minutes])
+ @@index([status,dueAt])
+}
+model CalendarSynchronizationTask {
+ interviewId String @id @db.Uuid
+ interview Interview @relation(fields:[interviewId],references:[id])
+ requestedBy String @db.Uuid
+ action String @default("UPSERT")
+ revision Int
+ status TaskStatus @default(PENDING)
+ attempts Int @default(0)
+ availableAt DateTime @default(now())
+ lockToken String? @db.Uuid
+ lockedUntil DateTime?
+ error String?
+ updatedAt DateTime @updatedAt
+ @@index([status,availableAt])
+}

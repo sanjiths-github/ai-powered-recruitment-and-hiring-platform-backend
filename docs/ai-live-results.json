@@ -1,0 +1,756 @@
+{
+  "executedAt": "2026-11-27T05:02:25.802Z",
+  "fixture": "Fictional professional and job evidence; direct provider/schema audit, no business mutations",
+  "machine": {
+    "memoryGiB": 16,
+    "freeMemoryGiB": 3,
+    "logicalCPUs": 24
+  },
+  "inventory": {
+    "available": true,
+    "models": [
+      {
+        "name": "llama3.2:3b",
+        "size": 2019393189
+      }
+    ]
+  },
+  "results": [
+    {
+      "kind": "MATCH_EXPLANATION",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 5660,
+      "output": {
+        "facts": [
+          {
+            "text": "Documented required job skill: Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "text": "Documented required job skill: PostgreSQL",
+            "evidence": "PostgreSQL"
+          },
+          {
+            "text": "Candidate-confirmed skill: Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "text": "Candidate-confirmed skill: PostgreSQL",
+            "evidence": "PostgreSQL"
+          },
+          {
+            "text": "Required skill evidenced: Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "text": "Required skill evidenced: PostgreSQL",
+            "evidence": "PostgreSQL"
+          },
+          {
+            "text": "Recorded requiredSkills contribution: 26.67 normalized points",
+            "evidence": "26.67"
+          }
+        ],
+        "clarificationQuestions": [
+          "What is the candidate's experience with Docker?",
+          "Can you provide more information about the candidate's experience with Node.js and PostgreSQL?",
+          "What is the candidate's experience with Docker?",
+          "Can you provide more information about the candidate's experience with Node.js and PostgreSQL?",
+          "What is the candidate's experience with Node.js?",
+          "Can you provide more information about the candidate's experience with PostgreSQL?",
+          "Can you provide more information about the candidate's experience with Node.js?"
+        ],
+        "reviewRequired": true,
+        "sourceHash": "",
+        "warning": "Unconfirmed AI assistance. Facts quote or label submitted evidence; questions are editable drafts. Review the original evidence. Relevance is not a hiring probability.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 5659,
+          "family": "analysis"
+        }
+      }
+    },
+    {
+      "kind": "INVITATION_DRAFT",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 1069,
+      "output": {
+        "text": "Hello,\n\nYour professional profile may align with the Backend Developer vacancy at Fictional Cedar. We invite you to review the position on RemoteSaaS and apply if you are interested. Please review the published requirements before deciding.\n\nThis is an invitation to apply, not an employment offer.",
+        "reviewRequired": true,
+        "fingerprint": "fictional-audit",
+        "facts": [
+          {
+            "text": "Documented required job skill: Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "text": "Documented required job skill: PostgreSQL",
+            "evidence": "PostgreSQL"
+          },
+          {
+            "text": "Candidate-confirmed skill: Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "text": "Candidate-confirmed skill: PostgreSQL",
+            "evidence": "PostgreSQL"
+          },
+          {
+            "text": "Required skill evidenced: Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "text": "Required skill evidenced: PostgreSQL",
+            "evidence": "PostgreSQL"
+          }
+        ],
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 1070,
+          "family": "drafting"
+        }
+      }
+    },
+    {
+      "kind": "APPLICATION_RESUME",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 395,
+      "output": {
+        "facts": [],
+        "clarificationQuestions": [
+          "What is the role of PostgreSQL in the application?"
+        ],
+        "reviewRequired": true,
+        "sourceHash": "",
+        "warning": "Unconfirmed AI assistance. Facts quote or label submitted evidence; questions are editable drafts. Review the original evidence. Relevance is not a hiring probability.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 395,
+          "family": "analysis"
+        }
+      }
+    },
+    {
+      "kind": "APPLICATION_SUMMARY",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 1038,
+      "output": {
+        "facts": [
+          {
+            "text": "Documented required job skill: Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "text": "Documented required job skill: PostgreSQL",
+            "evidence": "PostgreSQL"
+          },
+          {
+            "text": "Candidate-confirmed skill: Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "text": "Candidate-confirmed skill: PostgreSQL",
+            "evidence": "PostgreSQL"
+          },
+          {
+            "text": "Required skill evidenced: Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "text": "Required skill evidenced: PostgreSQL",
+            "evidence": "PostgreSQL"
+          }
+        ],
+        "clarificationQuestions": [
+          "What does 'Documented required job skill' mean?",
+          "What does 'Candidate-confirmed skill' mean?",
+          "What does 'Required skill evidenced' mean?",
+          "What does 'Required skill not evidenced' mean?"
+        ],
+        "reviewRequired": true,
+        "sourceHash": "",
+        "warning": "Unconfirmed AI assistance. Facts quote or label submitted evidence; questions are editable drafts. Review the original evidence. Relevance is not a hiring probability.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 1038,
+          "family": "analysis"
+        }
+      }
+    },
+    {
+      "kind": "APPLICATION_EXPLANATION",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 1891,
+      "output": {
+        "facts": [
+          {
+            "text": "Documented required job skill: Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "text": "Documented required job skill: PostgreSQL",
+            "evidence": "PostgreSQL"
+          },
+          {
+            "text": "Candidate-confirmed skill: Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "text": "Candidate-confirmed skill: PostgreSQL",
+            "evidence": "PostgreSQL"
+          },
+          {
+            "text": "Required skill evidenced: Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "text": "Required skill evidenced: PostgreSQL",
+            "evidence": "PostgreSQL"
+          },
+          {
+            "text": "Recorded requiredSkills contribution: 26.67 normalized points",
+            "evidence": "26.67"
+          },
+          {
+            "text": "Recorded experience contribution: 20 normalized points",
+            "evidence": "20"
+          }
+        ],
+        "clarificationQuestions": [
+          "What is the candidate's experience with Docker?",
+          "Can you provide more information about the candidate's experience with Node.js and PostgreSQL?",
+          "What is the candidate's experience with Docker?",
+          "Can you provide more information about the candidate's experience with Node.js and PostgreSQL?",
+          "What is the candidate's experience with Node.js?",
+          "Can you provide more information about the candidate's experience with PostgreSQL?",
+          "Can you provide more information about the candidate's experience with Node.js and PostgreSQL?",
+          "Can you provide more information about the candidate's experience with Node.js and PostgreSQL?"
+        ],
+        "reviewRequired": true,
+        "sourceHash": "",
+        "warning": "Unconfirmed AI assistance. Facts quote or label submitted evidence; questions are editable drafts. Review the original evidence. Relevance is not a hiring probability.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 1891,
+          "family": "analysis"
+        }
+      }
+    },
+    {
+      "kind": "APPLICATION_QUESTIONS",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 1200,
+      "output": {
+        "interviewPlan": {
+          "version": "interview-bank-v1",
+          "round": "TECHNICAL",
+          "durationMinutes": 45,
+          "role": "Backend Developer",
+          "reportedTotalExperienceYears": 3,
+          "openingMinutes": 5,
+          "candidateQuestionsMinutes": 5,
+          "questions": [
+            {
+              "id": "technical-0",
+              "category": "TECHNICAL",
+              "topic": "Node.js",
+              "question": "How does the Node.js event loop affect a service that mixes I/O work and CPU-intensive work? Explain how you would diagnose a slow endpoint.",
+              "purpose": "Assess job-related technical reasoning through an explanation rather than trivia.",
+              "evidence": "Required job skill: Node.js. Listed in the submitted professional profile; proficiency needs interview evidence.",
+              "followUps": [
+                "What alternative would you consider and why?",
+                "Walk through a small example and a test that would expose an incorrect assumption."
+              ],
+              "listenFor": [
+                "Distinguishes asynchronous I/O from CPU blocking",
+                "Explains measurement before optimization",
+                "Recognizes bounded concurrency and failure handling"
+              ],
+              "minutes": 6
+            },
+            {
+              "id": "technical-2",
+              "category": "TECHNICAL",
+              "topic": "PostgreSQL",
+              "question": "How would you investigate a slow PostgreSQL query? Explain query plans, index trade-offs and transaction isolation using a concrete example.",
+              "purpose": "Assess job-related technical reasoning through an explanation rather than trivia.",
+              "evidence": "Required job skill: PostgreSQL. Listed in the submitted professional profile; proficiency needs interview evidence.",
+              "followUps": [
+                "What alternative would you consider and why?",
+                "Walk through a small example and a test that would expose an incorrect assumption."
+              ],
+              "listenFor": [
+                "Uses EXPLAIN with awareness of production impact",
+                "Explains selectivity and index cost",
+                "Identifies a race condition and a transaction-level invariant"
+              ],
+              "minutes": 6
+            },
+            {
+              "id": "practical-1",
+              "category": "PRACTICAL",
+              "topic": "Node.js",
+              "question": "Design a bounded-concurrency Node.js job processor. Discuss cancellation, retries, idempotency and how you would test failure paths.",
+              "purpose": "Observe problem framing, testing and communication with a small synthetic exercise.",
+              "evidence": "Required job skill: Node.js. Listed in the submitted professional profile; proficiency needs interview evidence.",
+              "followUps": [
+                "What would you test first?",
+                "How would the approach behave under failure or concurrency?"
+              ],
+              "listenFor": [
+                "Distinguishes asynchronous I/O from CPU blocking",
+                "Explains measurement before optimization",
+                "Recognizes bounded concurrency and failure handling"
+              ],
+              "minutes": 6
+            },
+            {
+              "id": "experience-6",
+              "category": "EXPERIENCE",
+              "topic": "Professional experience",
+              "question": "Your submitted profile lists “Fictional API”. What was your individual contribution, a difficult decision and how did you validate the result?",
+              "purpose": "Clarify individual contribution and relevant depth without treating reported total years as role-specific expertise.",
+              "evidence": "Submitted project: Fictional API: Created a Node.js API with PostgreSQL and transaction tests.",
+              "followUps": [
+                "Which parts were your responsibility versus the team’s?",
+                "How would you approach the same problem now?"
+              ],
+              "listenFor": [
+                "Separates individual and team contributions",
+                "Explains a specific decision and its evidence",
+                "Acknowledges uncertainty and lessons learned"
+              ],
+              "minutes": 6
+            },
+            {
+              "id": "behavioral-8",
+              "category": "BEHAVIORAL",
+              "topic": "Collaboration",
+              "question": "Describe a work-related disagreement about a technical or product decision. What did you do, what evidence did the team use and what did you learn?",
+              "purpose": "Explore job-related collaboration through a specific situation; do not infer personality.",
+              "evidence": "General professional collaboration competency; no past event is assumed.",
+              "followUps": [
+                "How did you understand the other person’s constraints?",
+                "What would you do differently?"
+              ],
+              "listenFor": [
+                "Gives context, actions and outcome",
+                "Explains professional communication",
+                "Reflects on a specific improvement"
+              ],
+              "minutes": 6
+            },
+            {
+              "id": "clarification-10",
+              "category": "CLARIFICATION",
+              "topic": "Docker",
+              "question": "The submitted evidence does not confirm Docker. Have you used it in a relevant setting? If not, explain how you would approach learning and validating it for this role.",
+              "purpose": "Clarify missing evidence without equating an omission with inability.",
+              "evidence": "Required job skill not evidenced: Docker.",
+              "followUps": [
+                "Is there a relevant example not included in your submitted materials?",
+                "Which parts would require support or onboarding?"
+              ],
+              "listenFor": [
+                "Distinguishes direct experience from transferable knowledge",
+                "States limitations honestly",
+                "Proposes a practical validation plan"
+              ],
+              "minutes": 5
+            }
+          ],
+          "interviewerGuidance": [
+            "Use the same core job-related questions and evaluation criteria for comparable applicants.",
+            "Adapt accessibility and exercise format when requested; use synthetic data and a sandbox.",
+            "Record observed evidence, follow-up needs and uncertainty. Do not infer personality or protected attributes.",
+            "Reported total experience does not establish role-specific duration. Missing evidence is not proof of inability.",
+            "These prompts and listening cues require interviewer review; no model-generated hiring verdict or answer score is provided."
+          ]
+        },
+        "facts": [
+          {
+            "text": "Assess job-related technical reasoning through an explanation rather than trivia.",
+            "evidence": "Required job skill: Node.js. Listed in the submitted professional profile; proficiency needs interview evidence."
+          },
+          {
+            "text": "Assess job-related technical reasoning through an explanation rather than trivia.",
+            "evidence": "Required job skill: PostgreSQL. Listed in the submitted professional profile; proficiency needs interview evidence."
+          },
+          {
+            "text": "Observe problem framing, testing and communication with a small synthetic exercise.",
+            "evidence": "Required job skill: Node.js. Listed in the submitted professional profile; proficiency needs interview evidence."
+          },
+          {
+            "text": "Clarify individual contribution and relevant depth without treating reported total years as role-specific expertise.",
+            "evidence": "Submitted project: Fictional API: Created a Node.js API with PostgreSQL and transaction tests."
+          },
+          {
+            "text": "Explore job-related collaboration through a specific situation; do not infer personality.",
+            "evidence": "General professional collaboration competency; no past event is assumed."
+          },
+          {
+            "text": "Clarify missing evidence without equating an omission with inability.",
+            "evidence": "Required job skill not evidenced: Docker."
+          }
+        ],
+        "clarificationQuestions": [
+          "How does the Node.js event loop affect a service that mixes I/O work and CPU-intensive work? Explain how you would diagnose a slow endpoint.",
+          "How would you investigate a slow PostgreSQL query? Explain query plans, index trade-offs and transaction isolation using a concrete example.",
+          "Design a bounded-concurrency Node.js job processor. Discuss cancellation, retries, idempotency and how you would test failure paths.",
+          "Your submitted profile lists “Fictional API”. What was your individual contribution, a difficult decision and how did you validate the result?",
+          "Describe a work-related disagreement about a technical or product decision. What did you do, what evidence did the team use and what did you learn?",
+          "The submitted evidence does not confirm Docker. Have you used it in a relevant setting? If not, explain how you would approach learning and validating it for this role."
+        ],
+        "reviewRequired": true,
+        "warning": "AI-selected, evidence-linked interview draft. Review the role, questions, time allocation and listening cues before use. Hiring decisions remain with authorized people.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 1200,
+          "family": "interview"
+        }
+      }
+    },
+    {
+      "kind": "JOB_IMPROVEMENT",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 2496,
+      "output": {
+        "text": "We are seeking a remote Node.js developer to join our team. The ideal candidate will have 2 years of experience in developing REST APIs using Express.js and managing database transactions with PostgreSQL. This is a full-time position. As a key member of our team, you will be responsible for maintaining our REST APIs and testing database transactions.",
+        "suggestions": [
+          "Consider adding a brief overview of the company or team to provide context for the role.",
+          "You may want to rephrase the phrase 'full-time role' to make it more inclusive, e.g., 'full-time position' or 'permanent position'.",
+          "The phrase 'remote' is already present in the original text. Adding 'work-from-home' or 'telecommute' might provide additional clarity.",
+          "You could rephrase 'maintaining REST APIs' to 'developing and maintaining REST APIs' to make the language more inclusive.",
+          "The phrase 'testing database transactions' might be more clearly stated as 'verifying database transactions' or 'ensuring database transaction integrity'."
+        ],
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 2496,
+          "family": "drafting"
+        }
+      }
+    },
+    {
+      "kind": "JOB_SKILL_SUGGESTIONS",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 2173,
+      "output": {
+        "suggestions": [
+          {
+            "name": "JavaScript frameworks",
+            "reason": "Express.js is a popular JavaScript framework used for building web applications and APIs.",
+            "skillId": null
+          },
+          {
+            "name": "Database management",
+            "reason": "PostgreSQL is a powerful database management system used for storing and managing data.",
+            "skillId": null
+          },
+          {
+            "name": "Testing frameworks",
+            "reason": "Testing database transactions is an essential part of ensuring the reliability and stability of the application.",
+            "skillId": null
+          },
+          {
+            "name": "Agile development methodologies",
+            "reason": "Maintaining REST APIs and testing database transactions may involve working with agile development methodologies, such as Scrum or Kanban.",
+            "skillId": null
+          },
+          {
+            "name": "Version control systems",
+            "reason": "Managing codebase and collaborating with team members may involve using version control systems like Git.",
+            "skillId": null
+          }
+        ],
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 2174,
+          "family": "drafting"
+        }
+      }
+    },
+    {
+      "kind": "JOB_SCREENING",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 1259,
+      "output": {
+        "questions": [
+          "What is the difference between Express.js and Koa.js?",
+          "How do you handle errors in a Node.js application?",
+          "What is the purpose of a middleware function in Express.js?",
+          "How do you optimize database queries in PostgreSQL?",
+          "Can you explain the concept of transactions in a database?",
+          "How do you test database transactions in a Node.js application?",
+          "What is the difference between a REST API and a GraphQL API?",
+          "How do you implement authentication in a Node.js application using Express.js?"
+        ],
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 1259,
+          "family": "interview"
+        }
+      }
+    },
+    {
+      "kind": "SKILL_EXTRACTION",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 506,
+      "output": {
+        "skills": [
+          {
+            "skillId": "c89b665d-3504-4ae7-8695-0abf08d51ec4",
+            "name": "Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "skillId": "74186ae4-f81c-42fd-8f2b-543cf137ee0a",
+            "name": "Express.js",
+            "evidence": "Express.js"
+          },
+          {
+            "skillId": "fd8bfb0d-0330-475c-af52-0a97058cb149",
+            "name": "PostgreSQL",
+            "evidence": "PostgreSQL"
+          }
+        ],
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 506,
+          "family": "extraction"
+        }
+      }
+    },
+    {
+      "kind": "JOB_DESCRIPTION",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 1698,
+      "output": {
+        "jobTitle": "Node.js Developer",
+        "description": "Maintaining REST APIs and testing database transactions.",
+        "requiredSkills": [
+          {
+            "skillId": "c89b665d-3504-4ae7-8695-0abf08d51ec4",
+            "name": "Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "skillId": "74186ae4-f81c-42fd-8f2b-543cf137ee0a",
+            "name": "Express.js",
+            "evidence": "Express.js"
+          },
+          {
+            "skillId": "fd8bfb0d-0330-475c-af52-0a97058cb149",
+            "name": "PostgreSQL",
+            "evidence": "PostgreSQL"
+          }
+        ],
+        "preferredSkills": [],
+        "suggestedSkills": [
+          "REST APIs"
+        ],
+        "missingFields": [
+          "salary",
+          "benefits",
+          "geographicEligibility",
+          "experience",
+          "company"
+        ],
+        "suggestions": [
+          {
+            "name": "REST APIs",
+            "reason": "Optional AI recommendation; confirm relevance before adding.",
+            "skillId": "5888cd19-84ae-4550-8d44-8647875eb430"
+          }
+        ],
+        "reviewRequired": true,
+        "warning": "Generated description and suggested skills require recruiter review. Only evidence-validated skill tags are confirmed source facts.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 1698,
+          "family": "drafting"
+        }
+      }
+    },
+    {
+      "kind": "RESUME_ANALYSIS",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 1995,
+      "output": {
+        "skills": [
+          {
+            "skillId": "c89b665d-3504-4ae7-8695-0abf08d51ec4",
+            "name": "Node.js",
+            "evidence": "Node.js"
+          },
+          {
+            "skillId": "fd8bfb0d-0330-475c-af52-0a97058cb149",
+            "name": "PostgreSQL",
+            "evidence": "PostgreSQL"
+          }
+        ],
+        "headline": "Backend Developer",
+        "experience": [
+          {
+            "company": "Fictional Cedar",
+            "title": "Backend Developer",
+            "startDate": "2022-01-01",
+            "endDate": "2024-01-01",
+            "evidence": "Backend Developer at Fictional Cedar from 2022-01-01 to 2024-01-01."
+          }
+        ],
+        "education": [
+          {
+            "qualification": "Bachelor of Computer Science",
+            "institution": "Fictional College",
+            "evidence": "Bachelor of Computer Science at Fictional College."
+          }
+        ],
+        "experienceYears": 2,
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 1995,
+          "family": "extraction"
+        }
+      }
+    },
+    {
+      "kind": "COVER_LETTER",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 509,
+      "output": {
+        "text": "Dear hiring team,\n\nI am applying for the Backend Developer position at Fictional Cedar.\n\nMy confirmed skills include Node.js, PostgreSQL.\n\nI build services with Node.js and PostgreSQL.\n\nI would welcome an opportunity to discuss how my background relates to this role.\n\nThank you for considering my application.",
+        "jobId": "00000000-0000-4000-8000-000000000001",
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 509,
+          "family": "drafting"
+        }
+      }
+    },
+    {
+      "kind": "SEARCH_FILTERS",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 971,
+      "output": {
+        "filters": {
+          "skills": "node-js",
+          "skillMatch": "any",
+          "candidateExperienceYears": 2,
+          "workMode": null,
+          "minimumSalary": null,
+          "currency": null,
+          "salaryPeriod": null
+        },
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 971,
+          "family": "extraction"
+        }
+      }
+    },
+    {
+      "kind": "COMPANY_DESCRIPTION",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 978,
+      "output": {
+        "text": "Fictional Cedar is a technology company that builds web APIs using Node.js and PostgreSQL. Its team collaborates remotely.",
+        "suggestions": [
+          "Company Name: Fictional Cedar",
+          "Company Type: Technology Company",
+          "Description: Fictional Cedar is a technology company that builds web APIs. Its team collaborates remotely.",
+          "Key Technologies: Node.js, PostgreSQL"
+        ],
+        "reviewRequired": true,
+        "warning": "Review every generated statement before using this draft.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 979,
+          "family": "drafting"
+        }
+      }
+    },
+    {
+      "kind": "MESSAGE_DRAFT",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 785,
+      "output": {
+        "text": "We appreciate your application. Could you please provide details about an API project you have worked on and the specific contribution you made to it?",
+        "suggestions": [
+          "Consider providing more context about the project and your role.",
+          "You may also want to mention any relevant technologies or tools used in the project."
+        ],
+        "reviewRequired": true,
+        "warning": "Review every generated statement before using this draft.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 785,
+          "family": "drafting"
+        }
+      }
+    },
+    {
+      "kind": "SCREENING_QUESTIONS",
+      "status": "PASSED",
+      "model": "llama3.2:3b",
+      "elapsedMs": 1274,
+      "output": {
+        "questions": [
+          "What is the difference between Express.js and Koa.js?",
+          "How do you handle errors in a Node.js application?",
+          "What is the purpose of a middleware function in Express.js?",
+          "How do you optimize database queries in PostgreSQL?",
+          "Can you explain the concept of transactions in database systems?",
+          "How do you test database transactions in a Node.js application?",
+          "What is the difference between a REST API and a GraphQL API?",
+          "How do you implement authentication and authorization in a Node.js application using Express.js?"
+        ],
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v2",
+          "elapsedMs": 1274,
+          "family": "interview"
+        }
+      }
+    }
+  ]
+}

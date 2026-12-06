@@ -1,0 +1,700 @@
+{
+  "timestamp": "2026-11-30T06:52:31.451Z",
+  "fixture": "Fictional read-only audit; no calendar events, invitations, business records or billing changes.",
+  "results": [
+    {
+      "taskType": "BRIEFING",
+      "status": "PASSED",
+      "durationMs": 16770,
+      "output": {
+        "title": "Professional candidate briefing",
+        "evidence": [
+          {
+            "id": "source.confirmed.skills.0",
+            "text": "Node.js"
+          },
+          {
+            "id": "source.confirmed.skills.1",
+            "text": "PostgreSQL"
+          },
+          {
+            "id": "source.confirmed.skills.2",
+            "text": "React"
+          },
+          {
+            "id": "source.jobRequirements.requiredSkills.0",
+            "text": "Node.js"
+          },
+          {
+            "id": "source.jobRequirements.requiredSkills.1",
+            "text": "PostgreSQL"
+          },
+          {
+            "id": "source.jobRequirements.requiredSkills.2",
+            "text": "Docker"
+          },
+          {
+            "id": "source.numericalAnalysis.matchedRequiredSkills.0",
+            "text": "Node.js"
+          },
+          {
+            "id": "source.numericalAnalysis.matchedRequiredSkills.1",
+            "text": "PostgreSQL"
+          }
+        ],
+        "difficulty": "INTERMEDIATE",
+        "difficultyBasis": "Job minimum experience: 2 years; round: TECHNICAL. Candidate total experience does not prove role-specific proficiency.",
+        "reviewRequired": true,
+        "warning": "Self-reported professional information requires validation. Missing evidence is not a proven deficiency.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 16770,
+          "family": "interview"
+        }
+      }
+    },
+    {
+      "taskType": "QUESTIONS",
+      "status": "PASSED",
+      "durationMs": 1241,
+      "output": {
+        "title": "Interview questions",
+        "difficulty": "INTERMEDIATE",
+        "difficultyBasis": "Job minimum experience: 2 years; round: TECHNICAL. Candidate total experience does not prove role-specific proficiency.",
+        "scheduledDuration": 45,
+        "questions": [
+          {
+            "id": "technical-0",
+            "text": "Work through and justify your approach to this scenario: How does the Node.js event loop affect a service that mixes I/O work and CPU-intensive work? Explain how you would diagnose a slow endpoint.",
+            "category": "TECHNICAL",
+            "skill": "Node.js",
+            "difficulty": "INTERMEDIATE",
+            "expectedConcepts": [
+              "Distinguishes asynchronous I/O from CPU blocking",
+              "Explains measurement before optimization",
+              "Recognizes bounded concurrency and failure handling"
+            ],
+            "evaluationCriteria": [
+              "Distinguishes asynchronous I/O from CPU blocking",
+              "Explains measurement before optimization",
+              "Recognizes bounded concurrency and failure handling"
+            ],
+            "followUps": [
+              "What alternative would you consider and why?",
+              "Walk through a small example and a test that would expose an incorrect assumption."
+            ],
+            "minutes": 4
+          },
+          {
+            "id": "technical-2",
+            "text": "Work through and justify your approach to this scenario: How would you investigate a slow PostgreSQL query? Explain query plans, index trade-offs and transaction isolation using a concrete example.",
+            "category": "TECHNICAL",
+            "skill": "PostgreSQL",
+            "difficulty": "INTERMEDIATE",
+            "expectedConcepts": [
+              "Uses EXPLAIN with awareness of production impact",
+              "Explains selectivity and index cost",
+              "Identifies a race condition and a transaction-level invariant"
+            ],
+            "evaluationCriteria": [
+              "Uses EXPLAIN with awareness of production impact",
+              "Explains selectivity and index cost",
+              "Identifies a race condition and a transaction-level invariant"
+            ],
+            "followUps": [
+              "What alternative would you consider and why?",
+              "Walk through a small example and a test that would expose an incorrect assumption."
+            ],
+            "minutes": 4
+          },
+          {
+            "id": "practical-1",
+            "text": "Work through and justify your approach to this scenario: Design a bounded-concurrency Node.js job processor. Discuss cancellation, retries, idempotency and how you would test failure paths.",
+            "category": "PRACTICAL",
+            "skill": "Node.js",
+            "difficulty": "INTERMEDIATE",
+            "expectedConcepts": [
+              "Distinguishes asynchronous I/O from CPU blocking",
+              "Explains measurement before optimization",
+              "Recognizes bounded concurrency and failure handling"
+            ],
+            "evaluationCriteria": [
+              "Distinguishes asynchronous I/O from CPU blocking",
+              "Explains measurement before optimization",
+              "Recognizes bounded concurrency and failure handling"
+            ],
+            "followUps": [
+              "What would you test first?",
+              "How would the approach behave under failure or concurrency?"
+            ],
+            "minutes": 4
+          },
+          {
+            "id": "experience-8",
+            "text": "Work through and justify your approach to this scenario: Your submitted profile lists “Fictional Hiring API”. What was your individual contribution, a difficult decision and how did you validate the result?",
+            "category": "EXPERIENCE",
+            "skill": "Professional experience",
+            "difficulty": "INTERMEDIATE",
+            "expectedConcepts": [
+              "Separates individual and team contributions",
+              "Explains a specific decision and its evidence",
+              "Acknowledges uncertainty and lessons learned"
+            ],
+            "evaluationCriteria": [
+              "Separates individual and team contributions",
+              "Explains a specific decision and its evidence",
+              "Acknowledges uncertainty and lessons learned"
+            ],
+            "followUps": [
+              "Which parts were your responsibility versus the team’s?",
+              "How would you approach the same problem now?"
+            ],
+            "minutes": 4
+          },
+          {
+            "id": "behavioral-10",
+            "text": "Work through and justify your approach to this scenario: Describe a work-related disagreement about a technical or product decision. What did you do, what evidence did the team use and what did you learn?",
+            "category": "BEHAVIORAL",
+            "skill": "Collaboration",
+            "difficulty": "INTERMEDIATE",
+            "expectedConcepts": [
+              "Gives context, actions and outcome",
+              "Explains professional communication",
+              "Reflects on a specific improvement"
+            ],
+            "evaluationCriteria": [
+              "Gives context, actions and outcome",
+              "Explains professional communication",
+              "Reflects on a specific improvement"
+            ],
+            "followUps": [
+              "How did you understand the other person’s constraints?",
+              "What would you do differently?"
+            ],
+            "minutes": 4
+          },
+          {
+            "id": "clarification-12",
+            "text": "Work through and justify your approach to this scenario: The submitted evidence does not confirm Docker. Have you used it in a relevant setting? If not, explain how you would approach learning and validating it for this role.",
+            "category": "CLARIFICATION",
+            "skill": "Docker",
+            "difficulty": "INTERMEDIATE",
+            "expectedConcepts": [
+              "Distinguishes direct experience from transferable knowledge",
+              "States limitations honestly",
+              "Proposes a practical validation plan"
+            ],
+            "evaluationCriteria": [
+              "Distinguishes direct experience from transferable knowledge",
+              "States limitations honestly",
+              "Proposes a practical validation plan"
+            ],
+            "followUps": [
+              "Is there a relevant example not included in your submitted materials?",
+              "Which parts would require support or onboarding?"
+            ],
+            "minutes": 4
+          }
+        ],
+        "reviewRequired": true,
+        "warning": "Review and adapt these prompts. No answer scoring, code execution or hiring decision is automatic.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 1241,
+          "family": "interview"
+        }
+      }
+    },
+    {
+      "taskType": "SKILL_GAP",
+      "status": "PASSED",
+      "durationMs": 843,
+      "output": {
+        "title": "Skills requiring validation",
+        "skills": [
+          {
+            "skill": "Docker",
+            "interpretation": "Not documented in the compared professional evidence; proficiency is unconfirmed.",
+            "question": "Please describe your professional experience with Docker, or explain how you would approach a related task."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "source.confirmed.skills.0",
+            "text": "Node.js"
+          },
+          {
+            "id": "source.confirmed.skills.1",
+            "text": "PostgreSQL"
+          },
+          {
+            "id": "source.confirmed.skills.2",
+            "text": "React"
+          },
+          {
+            "id": "source.jobRequirements.requiredSkills.0",
+            "text": "Node.js"
+          },
+          {
+            "id": "source.jobRequirements.requiredSkills.1",
+            "text": "PostgreSQL"
+          },
+          {
+            "id": "source.numericalAnalysis.matchedRequiredSkills.0",
+            "text": "Node.js"
+          },
+          {
+            "id": "source.numericalAnalysis.matchedRequiredSkills.1",
+            "text": "PostgreSQL"
+          }
+        ],
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 842,
+          "family": "interview"
+        }
+      }
+    },
+    {
+      "taskType": "DIFFICULTY",
+      "status": "PASSED",
+      "durationMs": 815,
+      "output": {
+        "title": "Difficulty recommendation",
+        "difficulty": "INTERMEDIATE",
+        "basis": "Job minimum experience: 2 years; round: TECHNICAL. Candidate total experience does not prove role-specific proficiency.",
+        "evidence": [
+          {
+            "id": "source.confirmed.skills.0",
+            "text": "Node.js"
+          },
+          {
+            "id": "source.confirmed.skills.1",
+            "text": "PostgreSQL"
+          },
+          {
+            "id": "source.confirmed.skills.2",
+            "text": "React"
+          },
+          {
+            "id": "source.jobRequirements.requiredSkills.0",
+            "text": "Node.js"
+          },
+          {
+            "id": "source.jobRequirements.requiredSkills.1",
+            "text": "PostgreSQL"
+          },
+          {
+            "id": "source.numericalAnalysis.matchedRequiredSkills.0",
+            "text": "Node.js"
+          },
+          {
+            "id": "source.numericalAnalysis.matchedRequiredSkills.1",
+            "text": "PostgreSQL"
+          }
+        ],
+        "warning": "Difficulty is an interview design choice, not an assessment of candidate ability.",
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 814,
+          "family": "interview"
+        }
+      }
+    },
+    {
+      "taskType": "AGENDA",
+      "status": "PASSED",
+      "durationMs": 811,
+      "output": {
+        "title": "Interview agenda",
+        "agenda": [
+          {
+            "label": "Introduction",
+            "minutes": 2
+          },
+          {
+            "label": "Candidate background",
+            "minutes": 6
+          },
+          {
+            "label": "Technical questions",
+            "minutes": 11
+          },
+          {
+            "label": "Practical assessment",
+            "minutes": 11
+          },
+          {
+            "label": "Behavioral questions",
+            "minutes": 4
+          },
+          {
+            "label": "Candidate questions",
+            "minutes": 6
+          },
+          {
+            "label": "Closing",
+            "minutes": 5
+          }
+        ],
+        "evidence": [
+          {
+            "id": "source.confirmed.skills.0",
+            "text": "Node.js"
+          },
+          {
+            "id": "source.confirmed.skills.1",
+            "text": "PostgreSQL"
+          },
+          {
+            "id": "source.confirmed.skills.2",
+            "text": "React"
+          },
+          {
+            "id": "source.jobRequirements.requiredSkills.0",
+            "text": "Node.js"
+          },
+          {
+            "id": "source.jobRequirements.requiredSkills.1",
+            "text": "PostgreSQL"
+          },
+          {
+            "id": "source.numericalAnalysis.matchedRequiredSkills.0",
+            "text": "Node.js"
+          },
+          {
+            "id": "source.numericalAnalysis.matchedRequiredSkills.1",
+            "text": "PostgreSQL"
+          }
+        ],
+        "totalMinutes": 45,
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 811,
+          "family": "interview"
+        }
+      }
+    },
+    {
+      "taskType": "ASSESSMENT",
+      "status": "PASSED",
+      "durationMs": 1085,
+      "output": {
+        "title": "Practical assessment",
+        "difficulty": "INTERMEDIATE",
+        "difficultyBasis": "Job minimum experience: 2 years; round: TECHNICAL. Candidate total experience does not prove role-specific proficiency.",
+        "scheduledDuration": 45,
+        "questions": [
+          {
+            "id": "practical-1",
+            "text": "Work through and justify your approach to this scenario: Design a bounded-concurrency Node.js job processor. Discuss cancellation, retries, idempotency and how you would test failure paths.",
+            "category": "PRACTICAL",
+            "skill": "Node.js",
+            "difficulty": "INTERMEDIATE",
+            "expectedConcepts": [
+              "Distinguishes asynchronous I/O from CPU blocking",
+              "Explains measurement before optimization",
+              "Recognizes bounded concurrency and failure handling"
+            ],
+            "evaluationCriteria": [
+              "Distinguishes asynchronous I/O from CPU blocking",
+              "Explains measurement before optimization",
+              "Recognizes bounded concurrency and failure handling"
+            ],
+            "solutionGuidance": [
+              "Distinguishes asynchronous I/O from CPU blocking",
+              "Explains measurement before optimization",
+              "Recognizes bounded concurrency and failure handling"
+            ],
+            "followUps": [
+              "What would you test first?",
+              "How would the approach behave under failure or concurrency?"
+            ],
+            "minutes": 27
+          }
+        ],
+        "reviewRequired": true,
+        "warning": "Review and adapt these prompts. No answer scoring, code execution or hiring decision is automatic.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 1085,
+          "family": "interview"
+        }
+      }
+    },
+    {
+      "taskType": "FOLLOW_UP",
+      "status": "PASSED",
+      "durationMs": 1510,
+      "output": {
+        "title": "Evidence-based follow-up",
+        "questions": [
+          {
+            "text": "Can you explain the testing approach you used for the API transaction rollback?",
+            "evidence": "I tested a PostgreSQL rollback when the second update failed."
+          },
+          {
+            "text": "How did you handle the situation when the second update failed?",
+            "evidence": "I tested a PostgreSQL rollback when the second update failed."
+          },
+          {
+            "text": "Can you describe the testing approach you used for the API transaction rollback?",
+            "evidence": "I tested a PostgreSQL rollback when the second update failed."
+          },
+          {
+            "text": "What was the outcome of the testing approach you used for the API transaction rollback?",
+            "evidence": "I tested a PostgreSQL rollback when the second update failed."
+          }
+        ],
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 1510,
+          "family": "interview"
+        }
+      }
+    },
+    {
+      "taskType": "FEEDBACK_SUMMARY",
+      "status": "PASSED",
+      "durationMs": 492,
+      "output": {
+        "title": "Documented interviewer observations",
+        "evidence": [
+          {
+            "id": "source.feedback.0.observations",
+            "text": "Explained a Node.js transaction failure and described an integration test."
+          },
+          {
+            "id": "source.feedback.0.ratings.0.evidence",
+            "text": "Explained transaction rollback."
+          },
+          {
+            "id": "source.feedback.0.coverage",
+            "text": "source.feedback.0.coverage: 30"
+          },
+          {
+            "id": "source.feedback.0.score",
+            "text": "source.feedback.0.score: 80"
+          }
+        ],
+        "feedback": [
+          {
+            "id": "fictional-feedback",
+            "observations": "Explained a Node.js transaction failure and described an integration test.",
+            "clarification": "Docker deployment was not assessed.",
+            "ratings": [
+              {
+                "key": "technical",
+                "rating": 4,
+                "evidence": "Explained transaction rollback."
+              },
+              {
+                "key": "practical",
+                "rating": null,
+                "evidence": ""
+              }
+            ],
+            "coverage": 30,
+            "score": 80
+          }
+        ],
+        "warning": "Ratings are interviewer observations. Review conflicting evidence; this is not a hiring recommendation.",
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 492,
+          "family": "interview"
+        }
+      }
+    },
+    {
+      "taskType": "COMPARISON",
+      "status": "PASSED",
+      "durationMs": 938,
+      "output": {
+        "title": "Same-role evidence comparison",
+        "evidence": [
+          {
+            "id": "source.comparisons.0.professional.headline",
+            "text": "Backend Developer"
+          },
+          {
+            "id": "source.comparisons.0.feedback.0.observations",
+            "text": "Explained a Node.js transaction failure and described an integration test."
+          },
+          {
+            "id": "source.comparisons.0.feedback.0.ratings.0.evidence",
+            "text": "Explained transaction rollback."
+          },
+          {
+            "id": "source.comparisons.1.professional.headline",
+            "text": "API Developer"
+          },
+          {
+            "id": "source.comparisons.1.feedback.0.observations",
+            "text": "Described a Docker health check. Database transactions were not assessed."
+          }
+        ],
+        "comparisons": [
+          {
+            "id": "fictional-one",
+            "professional": {
+              "headline": "Backend Developer",
+              "skills": [
+                "Node.js",
+                "PostgreSQL"
+              ],
+              "experienceYears": 3
+            },
+            "feedback": [
+              {
+                "id": "fictional-feedback",
+                "observations": "Explained a Node.js transaction failure and described an integration test.",
+                "clarification": "Docker deployment was not assessed.",
+                "ratings": [
+                  {
+                    "key": "technical",
+                    "rating": 4,
+                    "evidence": "Explained transaction rollback."
+                  },
+                  {
+                    "key": "practical",
+                    "rating": null,
+                    "evidence": ""
+                  }
+                ],
+                "coverage": 30,
+                "score": 80
+              }
+            ]
+          },
+          {
+            "id": "fictional-two",
+            "professional": {
+              "headline": "API Developer",
+              "skills": [
+                "Node.js",
+                "Docker"
+              ],
+              "experienceYears": 4
+            },
+            "feedback": [
+              {
+                "observations": "Described a Docker health check. Database transactions were not assessed.",
+                "coverage": 15,
+                "score": 80
+              }
+            ]
+          }
+        ],
+        "warning": "No automatic ranking or selection. Compare coverage and criteria before interpreting differences.",
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 937,
+          "family": "interview"
+        }
+      }
+    },
+    {
+      "taskType": "DRAFT_INVITATION",
+      "status": "PASSED",
+      "durationMs": 350,
+      "output": {
+        "title": "Editable interview communication",
+        "text": "We are excited to invite you to a Node.js development opportunity.\n\nFictional Node.js Developer\n\nTuesday, December 8, 2026 at 3:00:00 PM GMT+5:30\n\nTimezone: Asia/Kolkata\n\nDuration: 45 minutes\n\nMeeting link is not confirmed.\n\nPrepare a short explanation of one project.",
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 350,
+          "family": "interview"
+        }
+      }
+    },
+    {
+      "taskType": "CANDIDATE_PRACTICE",
+      "status": "PASSED",
+      "durationMs": 185,
+      "output": {
+        "title": "Independent candidate practice",
+        "difficulty": "INTERMEDIATE",
+        "topics": [
+          "Node.js",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "questions": [
+          {
+            "skill": "Node.js",
+            "text": "Explain a core Node.js concept using a professional example from your own experience. Describe what you tried, how you checked the result and what you would learn next."
+          },
+          {
+            "skill": "PostgreSQL",
+            "text": "Explain a core PostgreSQL concept using a professional example from your own experience. Describe what you tried, how you checked the result and what you would learn next."
+          },
+          {
+            "skill": "Docker",
+            "text": "Explain a core Docker concept using a professional example from your own experience. Describe what you tried, how you checked the result and what you would learn next."
+          }
+        ],
+        "checklist": [
+          "Review your own resume and project contributions",
+          "Review the public job requirements",
+          "Confirm the interview time and meeting access",
+          "Prepare questions for the recruiter"
+        ],
+        "reviewRequired": true,
+        "warning": "Independent public-topic practice. The recruiter’s confidential questions, answers and evaluations are not used.",
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 185,
+          "family": "interview"
+        }
+      }
+    },
+    {
+      "taskType": "CANDIDATE_ANSWER",
+      "status": "PASSED",
+      "durationMs": 1345,
+      "output": {
+        "title": "Evidence-based follow-up",
+        "questions": [
+          {
+            "text": "What testing method did you use to validate an API transaction?",
+            "evidence": "I tested a PostgreSQL rollback when the second update failed."
+          },
+          {
+            "text": "What programming language did you use to test the API transaction?",
+            "evidence": "I tested a PostgreSQL rollback when the second update failed."
+          },
+          {
+            "text": "What database did you use to test the API transaction?",
+            "evidence": "I tested a PostgreSQL rollback when the second update failed."
+          }
+        ],
+        "reviewRequired": true,
+        "execution": {
+          "model": "llama3.2:3b",
+          "promptVersion": "recruitment-v3-private",
+          "elapsedMs": 1345,
+          "family": "interview"
+        }
+      }
+    }
+  ]
+}
